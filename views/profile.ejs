@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <h1>Your Profile</h1>
+  <p>Keep your student profile updated and show who you are.</p>
+</section>
+<section class="content-block profile-grid">
+  <div class="profile-card">
+    <h2><%= profile.name %></h2>
+    <p><strong>School:</strong> <%= profile.school %></p>
+    <p><strong>About:</strong> <%= profile.bio %></p>
+  </div>
+  <form action="/profile" method="POST" class="profile-form">
+    <label>
+      Name
+      <input type="text" name="name" value="<%= profile.name %>" />
+    </label>
+    <label>
+      School
+      <input type="text" name="school" value="<%= profile.school %>" />
+    </label>
+    <label>
+      Bio
+      <textarea name="bio"><%= profile.bio %></textarea>
+    </label>
+    <button type="submit">Save Profile</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

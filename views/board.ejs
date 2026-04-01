@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <h1>Live Board</h1>
+  <p>Draw together on a shared board and collaborate in real time.</p>
+</section>
+<section class="board-panel">
+  <div class="board-controls">
+    <button id="clear-board">Clear Board</button>
+    <span>Draw with your classmates live.</span>
+  </div>
+  <canvas id="board" width="1200" height="700"></canvas>
+</section>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/board.js"></script>
+<%- include('partials/footer') %>

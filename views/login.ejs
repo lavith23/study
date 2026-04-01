@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <h1>Welcome back to Student Hub</h1>
+  <p>Login or create a new student account to join friends, voice calls, and live boards.</p>
+</section>
+<section class="auth-grid">
+  <div class="auth-card">
+    <h2>Login</h2>
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+    <form action="/login" method="POST" class="auth-form">
+      <label>Username<input name="username" type="text" placeholder="username" /></label>
+      <label>Password<input name="password" type="password" placeholder="password" /></label>
+      <button type="submit">Login</button>
+    </form>
+    <p class="hint">Try alice/alice123 or bob/bob123 or charlie/charlie123.</p>
+  </div>
+  <div class="auth-card">
+    <h2>Create account</h2>
+    <form action="/register" method="POST" class="auth-form">
+      <label>Username<input name="username" type="text" placeholder="new username" /></label>
+      <label>Display name<input name="displayName" type="text" placeholder="Display name" /></label>
+      <label>Password<input name="password" type="password" placeholder="password" /></label>
+      <label>School<input name="school" type="text" placeholder="School name" /></label>
+      <label>Bio<textarea name="bio" placeholder="Short bio"></textarea></label>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

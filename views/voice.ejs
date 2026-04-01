@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <h1>Voice Call</h1>
+  <p>Start a live voice session with classmates in the same room.</p>
+</section>
+<section class="voice-panel">
+  <div class="voice-info">
+    <p>Allow microphone access and stay on this page to connect.</p>
+    <p id="status">Connecting to voice room...</p>
+  </div>
+  <div class="voice-controls">
+    <button id="mute-toggle">Mute</button>
+  </div>
+</section>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/voice.js"></script>
+<%- include('partials/footer') %>

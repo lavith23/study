@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <h1>Friends</h1>
+  <p>Connect with classmates, add new friends, and form study groups.</p>
+</section>
+<section class="content-block">
+  <h2>Your study friends</h2>
+  <% if (friends.length === 0) { %>
+    <p>No friends yet. Add someone from the suggestions below.</p>
+  <% } else { %>
+    <ul class="friend-list">
+      <% friends.forEach((friend) => { %>
+        <li>
+          <strong><%= friend.displayName %></strong>
+          <span><%= friend.school %></span>
+          <p><%= friend.bio %></p>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+<section class="content-block">
+  <h2>Add a friend</h2>
+  <p>Invite another student to connect by username.</p>
+  <form action="/friends/add" method="POST" class="profile-form">
+    <label>
+      Friend username
+      <input name="friend" type="text" placeholder="e.g. bob" />
+    </label>
+    <button type="submit">Add friend</button>
+  </form>
+</section>
+<section class="content-block">
+  <h2>Suggested friends</h2>
+  <div class="suggestions-grid">
+    <% available.forEach((student) => { %>
+      <article>
+        <h3><%= student.displayName %></h3>
+        <p><strong>@<%= student.username %></strong></p>
+        <p><%= student.school %></p>
+        <p><%= student.bio %></p>
+        <form action="/friends/add" method="POST">
+          <input type="hidden" name="friend" value="<%= student.username %>" />
+          <button type="submit">Connect</button>
+        </form>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/footer') %>

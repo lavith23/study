@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <h1>Live Connect</h1>
+  <p>Chat with friends and classmates in real time while you study together.</p>
+</section>
+<section class="chat-wrapper">
+  <div class="chat-window" id="messages"></div>
+  <form id="chat-form" class="chat-form">
+    <input id="message-input" type="text" placeholder="Type your message..." autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+</section>
+<script>const currentUser = "<%= user.displayName %>";</script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/chat.js"></script>
+<%- include('partials/footer') %>
